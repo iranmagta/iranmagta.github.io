@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Frieze from '../components/Frieze.astro';
-import Drawing from '../components/Drawing.astro';
+import Photo from '../components/Photo.astro';
 import { site, themes } from '../site.config';
 import { url, getArticles, faDate } from '../lib';
 const articles = (await getArticles()).slice(0, 3);
@@ -36,7 +36,7 @@ const articles = (await getArticles()).slice(0, 3);
         {Object.entries(themes).map(([key, t]) => (
           <li class={key}>
             <a href={url(`/destinations/?theme=${key}`)}>
-              <span class="iwan"><Drawing name={t.drawing} /></span>
+              <span class="iwan"><Photo name={t.photo} sizes="(max-width: 860px) 46vw, 24vw" widths={[320, 480, 800]} decorative /></span>
               <b>{t.label}</b>
               <span>{t.line}</span>
             </a>
@@ -63,6 +63,7 @@ const articles = (await getArticles()).slice(0, 3);
   </section>
 
   <section class="join">
+    <Photo name="naqsh-e-jahan-2" sizes="100vw" decorative />
     <div class="wrap">
       <h2>شما هم میراث‌بان این سرزمین باشید</h2>
       <p>اگر راهنمای سفر، پژوهشگر، هنرمند، اقامتگاه‌دار یا دوستدار ایران هستید، با ما در تماس باشید.</p>
@@ -86,15 +87,12 @@ const articles = (await getArticles()).slice(0, 3);
   .doors ul { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 36px); }
   .doors a { display: grid; text-decoration: none; color: var(--ink); }
   /* قاب ایوان */
-  .iwan { aspect-ratio: 3 / 4; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; margin-bottom: 18px;
+  .iwan { aspect-ratio: 3 / 4; display: block; overflow: hidden; margin-bottom: 18px;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V165C0 90 62 42 150 0C238 42 300 90 300 165V400Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V165C0 90 62 42 150 0C238 42 300 90 300 165V400Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-  .iwan :global(.drawing) { width: 86%; transition: transform .35s ease; transform-origin: bottom; }
-  a:hover .iwan :global(.drawing) { transform: scale(1.06); }
-  .history .iwan { background: var(--lapis); }
-  .art .iwan { background: var(--gold); --d-gold: #00408A; }
-  .culture .iwan { background: var(--firuze); }
-  .faith .iwan { background: var(--lapis-deep); }
+  .iwan :global(.photo) { height: 100%; }
+  .iwan :global(img) { height: 100%; object-fit: cover; transition: transform .35s ease; }
+  a:hover .iwan :global(img) { transform: scale(1.05); }
   .doors b { font-size: 1.625rem; font-weight: 800; color: var(--lapis); line-height: 1.6; }
 
   .reads { display: grid; grid-template-columns: 4fr 8fr; gap: 32px clamp(32px, 6vw, 96px); }
@@ -107,7 +105,9 @@ const articles = (await getArticles()).slice(0, 3);
   .reads li p { margin: 6px 0; max-width: 62ch; }
   .reads small { color: var(--ink-soft); font-size: .9375rem; }
 
-  .join { background: var(--firuze); color: #fff; padding-block: clamp(56px, 7vw, 96px); }
+  .join { background: var(--firuze); color: #fff; }
+  .join :global(img) { height: clamp(260px, 46vw, 640px); object-fit: cover; }
+  .join .wrap { padding-block: clamp(48px, 6vw, 80px); }
   .join h2 { color: #fff; }
   .join p { font-size: 1.1875rem; margin: 12px 0 26px; max-width: 60ch; }
 

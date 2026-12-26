@@ -1,7 +1,10 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { getImage } from 'astro:assets';
 import Drawing from '../../components/Drawing.astro';
+import Photo from '../../components/Photo.astro';
+import { photo } from '../../photos';
 import { themes } from '../../site.config';
 import { url, getDestinations } from '../../lib';
 export async function getStaticPaths() {
@@ -11,9 +14,12 @@ export async function getStaticPaths() {
 const { item, older, newer } = Astro.props;
 const { data } = item;
 const { Content } = await render(item);
+const [main, ...more] = data.photos;
+const og = main ? await getImage({ src: photo(main)!.src, width: 1200, format: 'jpg' }) : undefined;
 ---
-<Base title={data.title} description={data.summary} image={data.photo}>
+<Base title={data.title} description={data.summary} image={og?.src} imageReady>
   <article>
+    {main && <div class="main"><Photo name={main} sizes="100vw" widths={[640, 1000, 1600, 2400]} eager /></div>}
     <div class="head">
       <div class="wrap">
         <div class="ttl"><h1>{data.title}</h1><p>{data.summary}</p></div>
@@ -29,8 +35,9 @@ const { Content } = await render(item);
         <div><dt>موضوع</dt><dd>{data.themes.map((t, i) => <>{i > 0 && '، '}<a href={url(`/destinations/?theme=${t}`)}>{themes[t].label}</a></>)}</dd></div>
       </dl>
       <div class="prose">
-        {data.photo && <figure><img src={url(data.photo)} alt={data.title} />{data.photoCredit && <figcaption>عکس: {data.photoCredit}</figcaption>}</figure>}
         <Content />
+        {more.map((n) => <div class="extra"><Photo name={n} sizes="(max-width: 800px) 92vw, 720px" credit /></div>)}
+        {main && <p class="credit">عکس بالای صفحه: <a href={photo(main)!.source}>{photo(main)!.by}</a>، <a href={photo(main)!.licenseUrl}>{photo(main)!.license}</a></p>}
       </div>
     </div>
   </article>
@@ -44,10 +51,13 @@ const { Content } = await render(item);
 
 <style>
   .head { background: var(--firuze); color: #fff; border-bottom: 5px solid var(--lapis-deep); box-shadow: 0 2px 0 var(--gold), 0 7px 0 var(--lapis-deep); }
-  .head .wrap { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 48px; align-items: end; padding-top: clamp(32px, 5vw, 64px); }
-  .ttl { align-self: center; padding-bottom: 48px; }
+  .main :global(img) { height: clamp(300px, 68vh, 760px); object-fit: cover; }
+  .extra { margin-top: 40px; }
+  .credit { font-size: .9375rem; color: var(--ink-soft); margin-top: 40px; }
+  .head .wrap { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 48px; align-items: end; padding-top: clamp(28px, 4vw, 48px); }
+  .ttl { align-self: center; padding-bottom: 40px; }
   .ttl p { font-size: 1.25rem; margin: 12px 0 0; max-width: 46ch; }
-  .head :global(svg) { width: 100%; max-height: 360px; }
+  .head :global(svg) { width: 100%; max-height: 220px; }
   .body { display: grid; grid-template-columns: 280px 1fr; gap: clamp(32px, 6vw, 96px); padding-block: clamp(48px, 7vw, 96px); }
   dl { margin: 0; }
   dl div { padding-block: 12px; border-bottom: 1px solid var(--line); }
@@ -65,7 +75,7 @@ const { Content } = await render(item);
     .head .wrap, .body { grid-template-columns: 1fr; }
     .head .wrap { gap: 0; }
     .ttl { padding-bottom: 28px; }
-    .head :global(svg) { max-height: 230px; }
+    .head :global(svg) { max-height: 150px; }
     dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
   }
 </style>

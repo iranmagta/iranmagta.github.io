@@ -21,8 +21,7 @@ content:
       - { name: unesco, label: سال ثبت جهانی, type: string }
       - { name: themes, label: موضوع, type: select, required: true, options: { multiple: true, values: [ { value: history, label: تاریخ }, { value: art, label: هنر }, { value: culture, label: فرهنگ }, { value: faith, label: ایمان } ] } }
       - { name: drawing, label: نام تصویر خطی, type: string }
-      - { name: photo, label: عکس, type: image }
-      - { name: photoCredit, label: نام عکاس, type: string }
+      - { name: photos, label: نام عکس‌ها از photos.json, type: string, list: true }
       - { name: draft, label: پیش‌نویس, type: boolean }
       - { name: body, label: متن, type: rich-text }
   - name: articles

@@ -13,7 +13,7 @@ const fa = Astro.props.lang !== 'en';
         ? <div><b>{site.name}</b><p>{site.fullName}</p><p lang="en" dir="ltr">{site.nameEn}</p></div>
         : <div><b>{site.nameEn}</b><p>{site.fullNameEn}</p></div>}
     </div>
-    {fa ? <><nav aria-label="پیوندهای پانویس">{site.nav.map((n) => <a href={url(n.href)}>{n.label}</a>)}</nav><Links /></> : <b dir="ltr">{site.handle}</b>}
+    {fa ? <><nav aria-label="پیوندهای پانویس">{site.nav.map((n) => <a href={url(n.href)}>{n.label}</a>)}<a href={url('/credits/')}>عکس‌ها</a></nav><Links /></> : <b dir="ltr">{site.handle}</b>}
   </div>
 </footer>
 

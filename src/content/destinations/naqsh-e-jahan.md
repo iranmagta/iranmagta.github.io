@@ -10,6 +10,7 @@ place: "اصفهان"
 unesco: "۱۹۷۹"
 themes: [art, faith, culture]
 drawing: naqsh-e-jahan
+photos: [naqsh-e-jahan-1, naqsh-e-jahan-2, naqsh-e-jahan-3]
 ---
 
 شاه عباس اول که پایتخت را به اصفهان آورد، این میدان را مرکز شهر تازه کرد. مسجد، بازار و کاخ دور یک فضای باز جمع شدند: ایمان، زندگی و حکومت رودرروی هم.

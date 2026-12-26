@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { photos } from '../photos';
+---
+<Base title="عکس‌ها" description="نام عکاسان و مجوز عکس‌های سایت بنیاد مگتا.">
+  <div class="pagehead"><div class="wrap"><h1>عکس‌ها</h1><p>این عکس‌ها را عکاسانشان با مجوز آزاد منتشر کرده‌اند. در سایت کوچک یا برش داده شده‌اند.</p></div></div>
+  <ul class="wrap">
+    {Object.keys(photos).map((n) => <li><Photo name={n} sizes="(max-width: 700px) 92vw, 400px" widths={[400, 800]} credit /></li>)}
+  </ul>
+</Base>
+<style>
+  ul { list-style: none; margin-block: 0; padding-block: 48px 96px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 32px 24px; }
+  li :global(img) { aspect-ratio: 3 / 2; object-fit: cover; }
+</style>

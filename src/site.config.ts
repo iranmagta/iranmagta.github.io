@@ -23,9 +23,9 @@ export const site = {
 
 // چهار رشتهٔ داستان برند. کلیدها در فایل مقصدها (themes) استفاده می‌شوند.
 export const themes = {
-  history: { label: 'تاریخ', line: 'از ایلام تا ایلخانان، جایی که پادشاهی‌ها برخاستند', drawing: 'persepolis' },
-  art: { label: 'هنر', line: 'سنگ‌نگاره، کاشی و گنبد؛ کار دست استادان ایرانی', drawing: 'soltaniyeh' },
-  culture: { label: 'فرهنگ', line: 'شیوهٔ زیستن با کویر، آب و همسایه', drawing: 'yazd' },
-  faith: { label: 'ایمان', line: 'از نخستین مسجدها تا حرم امام رضا (ع)', drawing: 'imam-reza' },
+  history: { label: 'تاریخ', line: 'از ایلام تا ایلخانان، جایی که پادشاهی‌ها برخاستند', photo: 'persepolis-1' },
+  art: { label: 'هنر', line: 'سنگ‌نگاره، کاشی و گنبد؛ کار دست استادان ایرانی', photo: 'soltaniyeh-2' },
+  culture: { label: 'فرهنگ', line: 'شیوهٔ زیستن با کویر، آب و همسایه', photo: 'yazd-1' },
+  faith: { label: 'ایمان', line: 'از نخستین مسجدها تا حرم امام رضا (ع)', photo: 'imam-reza-1' },
 } as const;
 export type ThemeKey = keyof typeof themes;

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../photos';
+interface Props { name: string; sizes: string; widths?: number[]; eager?: boolean; credit?: boolean; decorative?: boolean }
+const { name, sizes, widths = [480, 800, 1200, 1800], eager = false, credit = false, decorative = false } = Astro.props;
+const p = photo(name)!;
+---
+<figure class="photo">
+  <Image src={p.src} alt={decorative ? '' : p.alt} widths={widths.filter((w) => w <= p.src.width)} sizes={sizes} format="webp" quality={72}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  {credit && <figcaption>{p.alt}. عکس: <a href={p.source} rel="noopener">{p.by}</a>، <a href={p.licenseUrl} rel="license noopener">{p.license}</a></figcaption>}
+</figure>
+<style>
+  figure { margin: 0; }
+  img { display: block; width: 100%; }
+  figcaption a { color: inherit; unicode-bidi: isolate; }
+</style>

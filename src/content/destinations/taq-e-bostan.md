@@ -9,6 +9,7 @@ era: "ساسانی"
 place: "کرمانشاه"
 themes: [history, art]
 drawing: taq-e-bostan
+photos: [taq-e-bostan-1, taq-e-bostan-2, taq-e-bostan-3]
 ---
 
 طاق بستان در کنار چشمه‌ای در دامنهٔ کوه است. شاهان ساسانی اینجا، بر سر راه کهن شرق و غرب، نقش خود را در سنگ کندند.

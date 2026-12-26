@@ -16,8 +16,8 @@ const destinations = defineCollection({
     unesco: z.string().optional(),
     themes: z.array(z.enum(['history', 'art', 'culture', 'faith'])),
     drawing: z.string().optional(), // نام فایل در src/drawings بدون پسوند
-    photo: z.string().optional(), // مثل /images/yazd.webp
-    photoCredit: z.string().optional(),
+    // نام عکس‌ها از src/photos/photos.json؛ نخستین عکس، عکس اصلی صفحه است
+    photos: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });
