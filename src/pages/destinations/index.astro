@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Drawing from '../../components/Drawing.astro';
+import { themes } from '../../site.config';
+import { url, getDestinations } from '../../lib';
+const items = await getDestinations();
+---
+<Base title="مقصدها" description="مقصدهای گردشگری تمدنی ایران به ترتیب زمان، از چغازنبیل تا یزد.">
+  <div class="pagehead"><div class="wrap">
+    <h1>مقصدها</h1>
+    <p>هر بنا در جای خودش روی جادهٔ زمان ایستاده است؛ از کهن‌ترین تا تازه‌ترین.</p>
+  </div></div>
+  <div class="wrap page">
+    <form role="search">
+      <label>جست‌وجوی نام یا استان<input type="search" name="q" autocomplete="off" /></label>
+      <fieldset>
+        <legend>موضوع</legend>
+        <label><input type="radio" name="theme" value="" checked /><span>همه</span></label>
+        {Object.entries(themes).map(([k, t]) => <label><input type="radio" name="theme" value={k} /><span>{t.label}</span></label>)}
+      </fieldset>
+    </form>
+    <p class="none" role="status" hidden>مقصدی با این مشخصات پیدا نشد. موضوع را روی «همه» بگذارید یا نام دیگری بنویسید.</p>
+    <ol>
+      {items.map(({ id, data }) => (
+        <li data-themes={data.themes.join(' ')} data-text={`${data.title} ${data.place} ${data.era} ${data.titleEn}`.toLowerCase()}>
+          <span class="when">{data.when}</span>
+          <a href={url(`/destinations/${id}/`)}>
+            <span class="pic"><Drawing name={data.drawing} /></span>
+            <span class="txt">
+              <strong>{data.title}</strong>
+              <span class="place">{data.place}</span>
+              <span>{data.summary}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector('form')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('li[data-themes]')];
+  const none = document.querySelector<HTMLElement>('.none')!;
+  // ی و ک عربی و نیم‌فاصله نباید جلوی پیدا شدن را بگیرد
+  const norm = (s: string) => s.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\s]+/g, '');
+  const start = new URLSearchParams(location.search).get('theme');
+  const pick = [...form.querySelectorAll<HTMLInputElement>('[name=theme]')].find((r) => r.value === start);
+  if (pick) pick.checked = true;
+  const run = () => {
+    const d = new FormData(form);
+    const theme = String(d.get('theme') ?? ''), q = norm(String(d.get('q') ?? ''));
+    let n = 0;
+    for (const r of rows) {
+      const ok = (!theme || r.dataset.themes!.split(' ').includes(theme)) && norm(r.dataset.text!).includes(q);
+      r.hidden = !ok; if (ok) n++;
+    }
+    none.hidden = n > 0;
+    history.replaceState(null, '', theme ? `?theme=${theme}` : location.pathname);
+  };
+  form.addEventListener('input', run);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  run();
+</script>
+
+<style>
+  .page { padding-block: 40px 96px; }
+  form { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-end; margin-bottom: 48px; }
+  form > label { display: grid; font-weight: 700; }
+  [type=search] { font: inherit; font-weight: 400; padding: 8px 14px; min-height: 48px; width: min(320px, 80vw); border: 2px solid var(--lapis); border-radius: 4px; background: #fff; color: var(--ink); }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  legend { font-weight: 700; padding: 0; }
+  fieldset input { position: absolute; opacity: 0; }
+  fieldset span { display: block; padding: 7px 18px; min-height: 48px; border: 2px solid var(--line); border-radius: 4px; cursor: pointer; }
+  fieldset span:hover { border-color: var(--lapis); }
+  :checked + span { background: var(--lapis); border-color: var(--lapis); color: #fff; }
+  :focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+  ol { list-style: none; margin: 0; padding: 0; position: relative; }
+  /* جاده */
+  ol::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 168px; width: 12px; background: linear-gradient(to left, var(--lapis) 0 5px, var(--gold) 5px 7px, var(--lapis) 7px); }
+  li { display: grid; grid-template-columns: 148px 1fr; gap: 72px; align-items: center; padding-block: 18px; }
+  li[hidden] { display: none; }
+  .when { font-weight: 800; color: var(--lapis); font-size: 1.125rem; line-height: 1.6; }
+  li a { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; color: var(--ink); text-decoration: none; }
+  .pic { background: var(--firuze); height: 190px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .pic :global(svg) { height: 158px; width: auto; max-width: 280px; }
+  .txt { display: grid; max-width: 58ch; }
+  strong { font-size: 1.625rem; font-weight: 800; line-height: 1.6; }
+  a:hover strong { color: var(--lapis); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 8px; }
+  .place { color: var(--ink-soft); margin-bottom: 6px; }
+  @media (max-width: 900px) {
+    ol::before { inset-inline-start: 0; }
+    li { grid-template-columns: 1fr; gap: 6px; padding-inline-start: 34px; padding-block: 22px; }
+    li a { grid-template-columns: 1fr; gap: 12px; }
+  }
+</style>

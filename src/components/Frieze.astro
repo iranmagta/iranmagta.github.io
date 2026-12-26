@@ -1,0 +1,49 @@
+---
+// ردیف بناها به ترتیب زمان، ایستاده بر جاده
+import Drawing from './Drawing.astro';
+import { getDestinations, url } from '../lib';
+interface Props { lang?: 'fa' | 'en' }
+const { lang = 'fa' } = Astro.props;
+const items = await getDestinations();
+// تا ۱۱ بنا در عرض صفحهٔ بزرگ جا می‌شود؛ بیشتر از آن، ردیف خودش پیمایشی می‌ماند
+const files = import.meta.glob<string>('../drawings/*.svg', { query: '?raw', import: 'default', eager: true });
+const width = (n?: string) => Number((files[`../drawings/${n}.svg`] ?? files['../drawings/_star.svg']).match(/viewBox="0 0 (\d+)/)?.[1] ?? 200);
+const sum = items.reduce((t, i) => t + width(i.data.drawing), 0);
+const Tag = lang === 'fa' ? 'a' : 'div';
+---
+<div class:list={['frieze', { fit: items.length <= 11 }]} style={`--sum:${sum};--gaps:${items.length - 1}`} tabindex="0" role="region" aria-label={lang === 'fa' ? 'مقصدها به ترتیب زمان' : 'Destinations in order of time'}>
+  <ol>
+    {items.map(({ id, data }, i) => (
+      <li style={`--i:${i}`}>
+        <Tag href={lang === 'fa' ? url(`/destinations/${id}/`) : undefined}>
+          <span class="stand"><Drawing name={data.drawing} /></span>
+          <strong>{lang === 'fa' ? data.title : data.titleEn}</strong>
+          <span class="when">{lang === 'fa' ? data.when : data.whenEn}</span>
+        </Tag>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .frieze { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--firuze-bright) transparent; }
+  ol { display: flex; align-items: flex-end; gap: clamp(10px, 1.1vw, 22px); list-style: none; margin: 0; padding: 0 var(--gutter); min-width: 100%; width: max-content; box-sizing: border-box; position: relative; }
+  li { flex: none; }
+  li > * { display: grid; justify-items: center; text-align: center; color: inherit; text-decoration: none; padding-bottom: 20px; }
+  /* جاده: دو نوار لاجوردی با خط طلایی، همان جادهٔ لوگو */
+  ol::before { content: ''; position: absolute; inset-inline: 0; bottom: calc(20px + 4.6rem); height: 12px; background: linear-gradient(var(--lapis-deep) 0 5px, var(--gold) 5px 7px, var(--lapis-deep) 7px); }
+  .stand { display: block; margin-bottom: 26px; overflow: hidden; }
+  .stand :global(svg) { display: block; height: 168px; width: auto; }
+  strong { font-weight: 700; font-size: 1rem; line-height: 1.6; height: 1.8rem; white-space: nowrap; }
+  .when { font-size: .875rem; line-height: 1.6; height: calc(2.8rem - 14px); white-space: nowrap; }
+  a:hover strong, a:focus-visible strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  @media (min-width: 1240px) {
+    .fit { overflow: hidden; }
+    .fit ol { width: 100%; justify-content: space-between; }
+    .fit .stand :global(svg) { height: calc((100vw - 24px - 2 * var(--gutter) - var(--gaps) * 1.1vw) / var(--sum) * 200); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stand :global(.drawing) { display: block; animation: rise .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i) * 90ms + 150ms); }
+    @keyframes rise { from { transform: translateY(101%); } }
+  }
+</style>

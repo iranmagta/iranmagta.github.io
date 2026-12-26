@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Links from '../components/ContactLinks.astro';
+---
+<Base title="تماس با مگتا" description="راه‌های ارتباط با بنیاد ملی گردشگری تمدنی ایران.">
+  <div class="pagehead"><div class="wrap"><h1>تماس با مگتا</h1><p>برای همکاری، معرفی یک بنا یا فرستادن روایت سفرتان پیام بدهید.</p></div></div>
+  <div class="wrap box">
+    <div class="links"><Links /></div>
+    <div class="prose">
+      <h2>در پیام‌تان بنویسید</h2>
+      <ul>
+        <li>که هستید و از کدام شهر می‌نویسید.</li>
+        <li>دربارهٔ چه چیزی پیام می‌دهید: همکاری، معرفی مقصد یا اصلاح یک نوشته.</li>
+        <li>اگر عکس می‌فرستید، نام عکاس و اجازهٔ انتشار آن.</li>
+      </ul>
+    </div>
+  </div>
+</Base>
+<style>
+  .box { padding-block: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .links { font-size: 1.375rem; border-inline-start: 6px solid var(--gold); padding: 12px 24px; }
+  .prose h2 { margin-top: 0; }
+  @media (max-width: 760px) { .box { grid-template-columns: 1fr; } }
+</style>

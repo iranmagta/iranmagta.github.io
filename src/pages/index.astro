@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Frieze from '../components/Frieze.astro';
+import Drawing from '../components/Drawing.astro';
+import { site, themes } from '../site.config';
+import { url, getArticles, faDate } from '../lib';
+const articles = (await getArticles()).slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{site.slogan}</h1>
+      <p>سه هزار سال معماری ایران، روی یک جاده. از زیگورات چغازنبیل راه بیفتید و تا بادگیرهای یزد بیایید.</p>
+      <div class="act">
+        <a class="btn" href={url('/destinations/')}>دیدن مقصدها</a>
+        <a class="btn line" href={url('/about/')}>داستان مگتا</a>
+      </div>
+    </div>
+    <Frieze />
+  </section>
+
+  <section class="band wrap story">
+    <img src={url('/brand/mark.webp')} width="520" height="472" alt="نشان مجمع ملی گردشگری تمدنی ایران" loading="lazy" />
+    <div>
+      <h2>پلی میان میراث کهن و گردشگر کنجکاو</h2>
+      <p>ما باور داریم که تاریخ، فرهنگ و هویت تنها در کتاب‌ها خلاصه نمی‌شوند؛ زنده و پویا هستند و با هر قدم، با هر بازدید و با هر تجربهٔ ناب، دوباره جان می‌گیرند.</p>
+      <p>ما میراث‌بانان این سرزمین کهن هستیم و رسالت‌مان زنده نگه داشتن این میراث و به اشتراک گذاشتن آن با شماست.</p>
+      <a class="more" href={url('/about/')}>داستان کامل مگتا</a>
+    </div>
+  </section>
+
+  <section class="band doors">
+    <div class="wrap">
+      <h2>از کدام در وارد ایران می‌شوید؟</h2>
+      <ul>
+        {Object.entries(themes).map(([key, t]) => (
+          <li class={key}>
+            <a href={url(`/destinations/?theme=${key}`)}>
+              <span class="iwan"><Drawing name={t.drawing} /></span>
+              <b>{t.label}</b>
+              <span>{t.line}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band wrap reads">
+    <div>
+      <h2>خواندنی‌ها</h2>
+      <a class="more" href={url('/articles/')}>همهٔ خواندنی‌ها</a>
+    </div>
+    <ul>
+      {articles.map(({ id, data }) => (
+        <li>
+          <h3><a href={url(`/articles/${id}/`)}>{data.title}</a></h3>
+          <p>{data.summary}</p>
+          <small>{data.kind}، {faDate(data.date)}</small>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="join">
+    <div class="wrap">
+      <h2>شما هم میراث‌بان این سرزمین باشید</h2>
+      <p>اگر راهنمای سفر، پژوهشگر، هنرمند، اقامتگاه‌دار یا دوستدار ایران هستید، با ما در تماس باشید.</p>
+      <a class="btn" href={url('/contact/')}>تماس با مگتا</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--firuze); color: #fff; padding-top: clamp(40px, 6vw, 88px); overflow: hidden; }
+  .hero h1 { font-size: clamp(2.5rem, 6.6vw, 6rem); line-height: 1.32; max-width: 13em; }
+  .hero p { font-size: clamp(1.0625rem, 1.5vw, 1.375rem); max-width: 48ch; margin: 18px 0 26px; }
+  .act { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(44px, 5vw, 72px); }
+
+  .story { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 7vw, 112px); align-items: center; }
+  .story img { justify-self: center; width: min(100%, 400px); }
+  .story p { font-size: 1.1875rem; line-height: 2.1; max-width: 58ch; }
+  .story h2 { margin-bottom: .6em; }
+
+  .doors { background: var(--mist); }
+  .doors ul { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 36px); }
+  .doors a { display: grid; text-decoration: none; color: var(--ink); }
+  /* قاب ایوان */
+  .iwan { aspect-ratio: 3 / 4; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; margin-bottom: 18px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V165C0 90 62 42 150 0C238 42 300 90 300 165V400Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V165C0 90 62 42 150 0C238 42 300 90 300 165V400Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .iwan :global(.drawing) { width: 86%; transition: transform .35s ease; transform-origin: bottom; }
+  a:hover .iwan :global(.drawing) { transform: scale(1.06); }
+  .history .iwan { background: var(--lapis); }
+  .art .iwan { background: var(--gold); --d-gold: #00408A; }
+  .culture .iwan { background: var(--firuze); }
+  .faith .iwan { background: var(--lapis-deep); }
+  .doors b { font-size: 1.625rem; font-weight: 800; color: var(--lapis); line-height: 1.6; }
+
+  .reads { display: grid; grid-template-columns: 4fr 8fr; gap: 32px clamp(32px, 6vw, 96px); }
+  .reads h2 { margin-bottom: 12px; }
+  .reads ul { list-style: none; margin: 0; padding: 0; }
+  .reads li { padding-block: 28px; border-top: 1px solid var(--line); }
+  .reads li:first-child { border: 0; padding-top: 6px; }
+  .reads h3 a { color: var(--ink); text-decoration: none; }
+  .reads h3 a:hover { color: var(--lapis); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 8px; }
+  .reads li p { margin: 6px 0; max-width: 62ch; }
+  .reads small { color: var(--ink-soft); font-size: .9375rem; }
+
+  .join { background: var(--firuze); color: #fff; padding-block: clamp(56px, 7vw, 96px); }
+  .join h2 { color: #fff; }
+  .join p { font-size: 1.1875rem; margin: 12px 0 26px; max-width: 60ch; }
+
+  @media (max-width: 860px) {
+    .story, .reads { grid-template-columns: 1fr; }
+    .story img { width: 240px; }
+    .doors ul { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  }
+</style>

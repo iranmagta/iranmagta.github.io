@@ -1,0 +1,16 @@
+---
+import { site } from '../site.config';
+const { phone, email, address } = site.contact;
+const social = Object.entries(site.social).filter(([, href]) => href);
+---
+<ul>
+  {social.map(([name, href]) => <li>{name}: <a href={href} dir="ltr">{site.handle}</a></li>)}
+  {!social.length && <li>شبکه‌های اجتماعی: <b dir="ltr">{site.handle}</b></li>}
+  {phone && <li>تلفن: <a href={`tel:${phone}`} dir="ltr">{phone}</a></li>}
+  {email && <li>رایانامه: <a href={`mailto:${email}`} dir="ltr">{email}</a></li>}
+  {address && <li>نشانی: {address}</li>}
+</ul>
+<style>
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  a { color: inherit; text-underline-offset: 5px; }
+</style>

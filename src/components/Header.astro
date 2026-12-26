@@ -1,0 +1,49 @@
+---
+import { site } from '../site.config';
+import { url } from '../lib';
+const here = Astro.url.pathname;
+const on = (h: string) => here.startsWith(url(h));
+---
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href={url('/')}>
+      <img src={url('/brand/mark-small.webp')} width="56" height="51" alt="" />
+      <span><b>{site.name}</b><small>{site.fullName}</small></span>
+    </a>
+    <nav class="wide" aria-label="منوی اصلی">
+      {site.nav.map((n) => <a href={url(n.href)} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a href={url('/en/')} lang="en" dir="ltr">English</a>
+    </nav>
+    <details class="narrow">
+      <summary>منو</summary>
+      <nav aria-label="منوی اصلی">
+        {site.nav.map((n) => <a href={url(n.href)} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a href={url('/en/')} lang="en">English</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .top { background: #fff; position: relative; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--lapis); text-decoration: none; }
+  .brand b { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.5; }
+  .brand small { display: block; font-size: .8125rem; line-height: 1.5; color: var(--ink-soft); }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .wide { display: flex; gap: 4px; }
+  .wide a { padding: 10px 14px; border-bottom: 3px solid transparent; }
+  .wide a:hover { color: var(--lapis); }
+  [aria-current] { color: var(--lapis) !important; font-weight: 700 !important; }
+  .wide [aria-current] { border-color: var(--gold); }
+  .narrow { display: none; }
+  @media (max-width: 760px) {
+    .wide { display: none; }
+    .narrow { display: block; }
+    summary { list-style: none; cursor: pointer; padding: 10px 16px; border: 2px solid var(--lapis); color: var(--lapis); font-weight: 700; border-radius: 4px; }
+    summary::-webkit-details-marker { display: none; }
+    [open] summary { background: var(--lapis); color: #fff; }
+    .narrow nav { position: absolute; inset-inline: 0; top: 100%; background: #fff; display: grid; padding: 4px var(--gutter) 20px; border-bottom: 4px solid var(--gold); }
+    .narrow nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.125rem; }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, getArticles, faDate } from '../../lib';
+const items = await getArticles();
+---
+<Base title="خواندنی‌ها" description="یادداشت‌ها، راهنماها و خبرهای بنیاد مگتا دربارهٔ گردشگری تمدنی ایران.">
+  <div class="pagehead"><div class="wrap"><h1>خواندنی‌ها</h1><p>یادداشت، راهنمای سفر و خبرهای مگتا.</p></div></div>
+  <ul class="wrap">
+    {items.map(({ id, data }) => (
+      <li>
+        <small>{data.kind}<br />{faDate(data.date)}</small>
+        <div><h2><a href={url(`/articles/${id}/`)}>{data.title}</a></h2><p>{data.summary}</p></div>
+      </li>
+    ))}
+  </ul>
+</Base>
+<style>
+  ul { list-style: none; margin-block: 0; padding-block: 32px 96px; }
+  li { display: grid; grid-template-columns: 200px 1fr; gap: 12px 40px; padding-block: 36px; border-bottom: 1px solid var(--line); }
+  small { color: var(--ink-soft); font-size: .9375rem; padding-top: 8px; }
+  h2 { font-size: 1.75rem; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 8px; }
+  p { margin: 8px 0 0; max-width: 64ch; }
+  @media (max-width: 700px) { li { grid-template-columns: 1fr; } small br { display: none; } small { display: flex; gap: 12px; } }
+</style>

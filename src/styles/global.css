@@ -1,0 +1,46 @@
+:root {
+  --firuze: #0A7480;
+  --firuze-bright: #1FB5C1;
+  --lapis: #00408A;
+  --lapis-deep: #062F5E;
+  --gold: #EDB64A;
+  --gold-dark: #85590A;
+  --ink: #0C2540;
+  --ink-soft: #48607A;
+  --mist: #EAF5F5;
+  --line: #CCE0E2;
+  --gutter: clamp(20px, 4vw, 56px);
+  /* رنگ تصویر بناها */
+  --d-body: #EAF6F5; --d-shade: #B3D8DA; --d-dark: #062F52; --d-tile: #1FB5C1; --d-gold: #EDB64A; --d-gold2: #D19524;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 400 1.0625rem/1.95 Estedad, Tahoma, sans-serif; color: var(--ink); background: #fff; }
+h1, h2, h3 { line-height: 1.45; margin: 0; font-weight: 800; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 900; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); color: var(--lapis); }
+h3 { font-size: 1.375rem; }
+p { margin: 0 0 1.1em; text-wrap: pretty; }
+a { color: var(--lapis); }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--gutter); }
+.band { padding-block: clamp(64px, 9vw, 128px); }
+.skip { position: absolute; inset-inline-start: 16px; top: -80px; background: var(--gold); color: var(--ink); padding: 10px 18px; z-index: 10; }
+.skip:focus { top: 12px; }
+.btn { display: inline-block; padding: 12px 26px; border-radius: 4px; font-weight: 700; text-decoration: none; background: var(--gold); color: var(--ink); }
+.btn:hover { background: #F7CB70; }
+.btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.line:hover { background: rgb(255 255 255 / .12); }
+.more { font-weight: 700; text-underline-offset: 7px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.drawing svg { display: block; }
+.pagehead { background: var(--firuze); color: #fff; padding-block: clamp(40px, 6vw, 80px); }
+.pagehead p { max-width: 60ch; margin: 14px 0 0; font-size: 1.1875rem; }
+.prose { max-width: 68ch; font-size: 1.125rem; line-height: 2.1; }
+.prose h2 { font-size: 1.625rem; margin: 1.8em 0 .5em; }
+.prose ul, .prose ol { padding-inline-start: 1.4em; }
+.prose img { display: block; margin-block: 1.5em; }
+figure { margin: 0 0 32px; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: .9375rem; color: var(--ink-soft); padding-top: 8px; }

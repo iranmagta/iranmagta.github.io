@@ -1,0 +1,32 @@
+---
+import { site } from '../site.config';
+import { url } from '../lib';
+import Links from './ContactLinks.astro';
+interface Props { lang?: 'fa' | 'en' }
+const fa = Astro.props.lang !== 'en';
+---
+<footer>
+  <div class="wrap grid">
+    <div class="id">
+      <span class="plate"><img src={url('/brand/mark-small.webp')} width="72" height="66" alt="" /></span>
+      {fa
+        ? <div><b>{site.name}</b><p>{site.fullName}</p><p lang="en" dir="ltr">{site.nameEn}</p></div>
+        : <div><b>{site.nameEn}</b><p>{site.fullNameEn}</p></div>}
+    </div>
+    {fa ? <><nav aria-label="پیوندهای پانویس">{site.nav.map((n) => <a href={url(n.href)}>{n.label}</a>)}</nav><Links /></> : <b dir="ltr">{site.handle}</b>}
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--lapis-deep); color: #fff; border-top: 4px solid var(--gold); padding-block: 48px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between; align-items: flex-start; }
+  .id { display: flex; gap: 18px; align-items: center; }
+  .plate { background: #fff; padding: 10px; border-radius: 4px; }
+  .plate img { display: block; }
+  b { font-size: 1.25rem; }
+  p { margin: 0; font-size: .9375rem; color: #C9DCF2; }
+  p[lang] { text-align: right; }
+  nav { display: grid; grid-template-columns: auto auto; gap: 4px 32px; }
+  nav a { color: #fff; text-decoration: none; padding-block: 8px; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+</style>

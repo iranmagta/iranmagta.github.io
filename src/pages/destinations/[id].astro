@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Drawing from '../../components/Drawing.astro';
+import { themes } from '../../site.config';
+import { url, getDestinations } from '../../lib';
+export async function getStaticPaths() {
+  const all = await getDestinations();
+  return all.map((item, i) => ({ params: { id: item.id }, props: { item, older: all[i - 1], newer: all[i + 1] } }));
+}
+const { item, older, newer } = Astro.props;
+const { data } = item;
+const { Content } = await render(item);
+---
+<Base title={data.title} description={data.summary} image={data.photo}>
+  <article>
+    <div class="head">
+      <div class="wrap">
+        <div class="ttl"><h1>{data.title}</h1><p>{data.summary}</p></div>
+        <Drawing name={data.drawing} />
+      </div>
+    </div>
+    <div class="wrap body">
+      <dl>
+        <div><dt>زمان</dt><dd>{data.when}</dd></div>
+        <div><dt>دوره</dt><dd>{data.era}</dd></div>
+        <div><dt>جای بنا</dt><dd>{data.place}</dd></div>
+        {data.unesco && <div><dt>میراث جهانی یونسکو</dt><dd>{data.unesco}</dd></div>}
+        <div><dt>موضوع</dt><dd>{data.themes.map((t, i) => <>{i > 0 && '، '}<a href={url(`/destinations/?theme=${t}`)}>{themes[t].label}</a></>)}</dd></div>
+      </dl>
+      <div class="prose">
+        {data.photo && <figure><img src={url(data.photo)} alt={data.title} />{data.photoCredit && <figcaption>عکس: {data.photoCredit}</figcaption>}</figure>}
+        <Content />
+      </div>
+    </div>
+  </article>
+  <nav class="road" aria-label="ادامهٔ جاده">
+    <div class="wrap">
+      {older ? <a href={url(`/destinations/${older.id}/`)}><span>ایستگاه پیشین، {older.data.when}</span><b>{older.data.title}</b></a> : <a href={url('/destinations/')}><span>آغاز جاده</span><b>همهٔ مقصدها</b></a>}
+      {newer ? <a class="end" href={url(`/destinations/${newer.id}/`)}><span>ایستگاه بعدی، {newer.data.when}</span><b>{newer.data.title}</b></a> : <a class="end" href={url('/destinations/')}><span>پایان جاده</span><b>همهٔ مقصدها</b></a>}
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .head { background: var(--firuze); color: #fff; border-bottom: 5px solid var(--lapis-deep); box-shadow: 0 2px 0 var(--gold), 0 7px 0 var(--lapis-deep); }
+  .head .wrap { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 48px; align-items: end; padding-top: clamp(32px, 5vw, 64px); }
+  .ttl { align-self: center; padding-bottom: 48px; }
+  .ttl p { font-size: 1.25rem; margin: 12px 0 0; max-width: 46ch; }
+  .head :global(svg) { width: 100%; max-height: 360px; }
+  .body { display: grid; grid-template-columns: 280px 1fr; gap: clamp(32px, 6vw, 96px); padding-block: clamp(48px, 7vw, 96px); }
+  dl { margin: 0; }
+  dl div { padding-block: 12px; border-bottom: 1px solid var(--line); }
+  dt { color: var(--ink-soft); font-size: .9375rem; }
+  dd { margin: 0; font-weight: 700; }
+  .prose > :global(:first-child) { margin-top: 0; }
+  .road { background: var(--mist); }
+  .road .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .road a { padding-block: 32px; text-decoration: none; display: grid; }
+  .road span { color: var(--ink-soft); font-size: .9375rem; }
+  .road b { font-size: 1.375rem; font-weight: 800; }
+  .road a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 8px; }
+  .end { text-align: end; }
+  @media (max-width: 800px) {
+    .head .wrap, .body { grid-template-columns: 1fr; }
+    .head .wrap { gap: 0; }
+    .ttl { padding-bottom: 28px; }
+    .head :global(svg) { max-height: 230px; }
+    dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  }
+</style>

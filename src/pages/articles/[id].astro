@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, getArticles, faDate } from '../../lib';
+export async function getStaticPaths() {
+  return (await getArticles()).map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { data } = item;
+const { Content } = await render(item);
+---
+<Base title={data.title} description={data.summary} image={data.photo}>
+  <article>
+    <div class="pagehead"><div class="wrap in"><h1>{data.title}</h1><p>{data.summary}</p><p class="meta">{data.kind}، {faDate(data.date)}</p></div></div>
+    <div class="wrap in text"><div class="prose">
+      {data.photo && <figure><img src={url(data.photo)} alt="" />{data.photoCredit && <figcaption>عکس: {data.photoCredit}</figcaption>}</figure>}
+      <Content />
+      <p><a class="more" href={url('/articles/')}>همهٔ خواندنی‌ها</a></p>
+    </div></div>
+  </article>
+</Base>
+<style>
+  .in { max-width: 900px; }
+  h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); }
+  .pagehead .meta { font-size: 1rem; }
+  .text { padding-block: clamp(40px, 6vw, 80px); }
+</style>

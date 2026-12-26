@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Frieze from '../../components/Frieze.astro';
+import { site } from '../../site.config';
+import { url } from '../../lib';
+---
+<Base title={site.fullNameEn} description="MEGTA tells the story of Iran, woven from history, art, culture and faith." lang="en">
+  <header slot="header"><div class="wrap">
+    <a href={url('/en/')}><img src={url('/brand/mark-small.webp')} width="56" height="51" alt="" /><b>{site.nameEn}</b></a>
+    <a href={url('/')} lang="fa">فارسی</a>
+  </div></header>
+  <section class="hero">
+    <div class="wrap"><h1>Experience Iran with all your soul</h1>
+    <p>Three thousand years of Iranian architecture along a single road, from the ziggurat of Chogha Zanbil to the windcatchers of Yazd.</p></div>
+    <Frieze lang="en" />
+  </section>
+  <section class="band wrap two">
+    <h2>The storyteller of Iran</h2>
+    <div class="prose">
+      <p>For thousands of years Iran has been a cradle of civilizations, a land of stories and a place of faith. From the grandeur of Persepolis to the turquoise domes of its mosques, every corner holds a tale of identity, culture and spirit.</p>
+      <p>MEGTA was born to be a bridge between this ancient heritage and today’s curious traveller. We believe that history and culture do not live only in books. They come alive again with every step, every visit and every genuine experience.</p>
+      <p>We are the keepers of this old land’s heritage, and our mission is to keep it alive and to share it with you.</p>
+      <p>Find us at <b>{site.handle}</b>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  header .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 12px; }
+  header a { display: flex; align-items: center; gap: 12px; text-decoration: none; padding-block: 4px; }
+  header b { font-size: 1.25rem; font-weight: 800; }
+  .hero { background: var(--firuze); color: #fff; padding-top: clamp(40px, 6vw, 88px); overflow: hidden; }
+  h1 { font-size: clamp(2.5rem, 6.4vw, 5.75rem); line-height: 1.12; max-width: 12em; }
+  .hero p { font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.6; max-width: 56ch; margin: 24px 0 56px; }
+  .two { display: grid; grid-template-columns: 4fr 8fr; gap: 24px 64px; }
+  h2 { line-height: 1.2; }
+  .prose { line-height: 1.75; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>
