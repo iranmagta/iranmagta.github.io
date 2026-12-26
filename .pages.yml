@@ -1,0 +1,41 @@
+# تنظیم پنل ویرایش رایگان pagescms.org (اختیاری)
+media:
+  input: public/images
+  output: /images
+content:
+  - name: destinations
+    label: مقصدها
+    type: collection
+    path: src/content/destinations
+    filename: '{fields.titleEn}.md'
+    view: { fields: [title, place, when], primary: title }
+    fields:
+      - { name: title, label: نام, type: string, required: true }
+      - { name: titleEn, label: نام انگلیسی, type: string, required: true }
+      - { name: summary, label: خلاصهٔ یک‌خطی, type: text, required: true }
+      - { name: year, label: سال میلادی برای ترتیب (پیش از میلاد منفی), type: number, required: true }
+      - { name: when, label: زمان, type: string, required: true }
+      - { name: whenEn, label: زمان به انگلیسی, type: string, required: true }
+      - { name: era, label: دوره, type: string, required: true }
+      - { name: place, label: جای بنا, type: string, required: true }
+      - { name: unesco, label: سال ثبت جهانی, type: string }
+      - { name: themes, label: موضوع, type: select, required: true, options: { multiple: true, values: [ { value: history, label: تاریخ }, { value: art, label: هنر }, { value: culture, label: فرهنگ }, { value: faith, label: ایمان } ] } }
+      - { name: drawing, label: نام تصویر خطی, type: string }
+      - { name: photo, label: عکس, type: image }
+      - { name: photoCredit, label: نام عکاس, type: string }
+      - { name: draft, label: پیش‌نویس, type: boolean }
+      - { name: body, label: متن, type: rich-text }
+  - name: articles
+    label: خواندنی‌ها
+    type: collection
+    path: src/content/articles
+    view: { fields: [title, date], primary: title }
+    fields:
+      - { name: title, label: عنوان, type: string, required: true }
+      - { name: summary, label: خلاصه, type: text, required: true }
+      - { name: date, label: تاریخ, type: date, required: true }
+      - { name: kind, label: نوع, type: select, options: { values: [یادداشت, راهنما, خبر, رویداد] } }
+      - { name: photo, label: عکس, type: image }
+      - { name: photoCredit, label: نام عکاس, type: string }
+      - { name: draft, label: پیش‌نویس, type: boolean }
+      - { name: body, label: متن, type: rich-text }
