@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Empty from '../components/Empty.astro';
+import { url, getPeople } from '../lib';
+const people = await getPeople();
+---
+<Base title="شبکهٔ تمدن‌پژوهان" description="پژوهشگران تمدن، میراث و گردشگری تمدنی ایران.">
+  <div class="pagehead"><div class="wrap"><h1>شبکهٔ تمدن‌پژوهان</h1><p>جایی برای شناختن پژوهشگران تمدن، میراث و گردشگری ایران و پیوند آن‌ها با یکدیگر.</p></div></div>
+  <div class="wrap band">
+    {people.length > 0 && <ul class="people">{people.map(({ data: p }) => (
+      <li>
+        {p.photo && <img src={url(p.photo)} alt="" width="120" height="120" loading="lazy" />}
+        <div><h2>{p.link ? <a href={p.link}>{p.name}</a> : p.name}</h2><p>{p.field}</p><small>{[p.affiliation, p.city].filter(Boolean).join('، ')}</small>{p.bio && <p>{p.bio}</p>}</div>
+      </li>))}</ul>}
+    <Empty title="به شبکه بپیوندید" send={['نام و نام خانوادگی، شهر و محل کار یا تحصیل', 'حوزهٔ پژوهش و مهم‌ترین آثار', 'اگر مایل بودید، عکس و نشانی صفحهٔ علمی']}>
+      <p>اگر در زمینهٔ تمدن، میراث فرهنگی یا گردشگری پژوهش می‌کنید، این‌ها را برای ما بفرستید:</p>
+    </Empty>
+  </div>
+</Base>
+<style>
+  .people { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 32px 48px; }
+  .people li { display: flex; gap: 20px; border-top: 2px solid var(--firuze-bright); padding-top: 20px; }
+  .people img { width: 96px; height: 96px; object-fit: cover; flex: none; }
+  .people h2 { font-size: 1.25rem; }
+  .people p { margin: 0; }
+  small { color: var(--ink-soft); font-size: .9375rem; }
+</style>

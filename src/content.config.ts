@@ -35,4 +35,60 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { destinations, articles };
+// حوزه‌های فعالیت بنیاد؛ منوی بزرگ، صفحهٔ اول و صفحهٔ هر حوزه از همین‌جا ساخته می‌شوند
+const fields = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/fields' }),
+  schema: z.object({
+    order: z.number(),
+    title: z.string(),
+    summary: z.string(),
+    photo: z.string(),
+    items: z.array(z.string()),
+  }),
+});
+
+// شبکهٔ تمدن‌پژوهان
+const people = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/people' }),
+  schema: z.object({
+    name: z.string(),
+    field: z.string(), // حوزهٔ پژوهش
+    affiliation: z.string().optional(),
+    city: z.string().optional(),
+    bio: z.string().optional(),
+    photo: z.string().optional(), // مثل /images/people/name.webp
+    link: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// نشست‌ها و رویدادهای علمی
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: z.object({
+    title: z.string(),
+    kind: z.string().default('نشست'), // نشست، همایش، کارگاه، وبینار و...
+    date: z.coerce.date(), // میلادی؛ در سایت شمسی نشان داده می‌شود
+    place: z.string(),
+    summary: z.string(),
+    link: z.string().optional(), // ثبت‌نام یا گزارش
+    draft: z.boolean().default(false),
+  }),
+});
+
+// کتابخانه: کتاب، مقاله و پژوهش، پایان‌نامه
+const library = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/library' }),
+  schema: z.object({
+    type: z.enum(['books', 'papers', 'theses']),
+    title: z.string(),
+    author: z.string(),
+    publisher: z.string().optional(), // ناشر، مجله یا دانشگاه
+    year: z.string().optional(),
+    summary: z.string().optional(),
+    link: z.string().optional(), // نشانی اثر یا فایل
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { destinations, articles, fields, people, events, library };

@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Frieze from '../components/Frieze.astro';
 import Photo from '../components/Photo.astro';
-import { site, themes } from '../site.config';
+import FieldList from '../components/FieldList.astro';
+import { site, themes, mission } from '../site.config';
 import { url, getArticles, faDate } from '../lib';
 const articles = (await getArticles()).slice(0, 3);
 ---
@@ -12,21 +13,33 @@ const articles = (await getArticles()).slice(0, 3);
       <h1>{site.slogan}</h1>
       <p>سه هزار سال معماری ایران، روی یک جاده. از زیگورات چغازنبیل راه بیفتید و تا بادگیرهای یزد بیایید.</p>
       <div class="act">
-        <a class="btn" href={url('/destinations/')}>دیدن مقصدها</a>
-        <a class="btn line" href={url('/about/')}>داستان مگتا</a>
+        <a class="btn" href={url('/destinations/')}>گنجینهٔ تمدنی</a>
+        <a class="btn line" href={url('/about/')}>داستان ایران مگتا</a>
       </div>
     </div>
     <Frieze />
   </section>
 
   <section class="band wrap story">
-    <img src={url('/brand/mark.webp')} width="520" height="472" alt="نشان مجمع ملی گردشگری تمدنی ایران" loading="lazy" />
+    <img src={url('/brand/mark.webp')} width="520" height="472" alt="نشان ایران مگتا" loading="lazy" />
     <div>
-      <h2>پلی میان میراث کهن و گردشگر کنجکاو</h2>
-      <p>ما باور داریم که تاریخ، فرهنگ و هویت تنها در کتاب‌ها خلاصه نمی‌شوند؛ زنده و پویا هستند و با هر قدم، با هر بازدید و با هر تجربهٔ ناب، دوباره جان می‌گیرند.</p>
+      <h2>هویت ایران، زنده و پیش چشم شما</h2>
+      <p>تاریخ، فرهنگ و هویت تنها در کتاب‌ها خلاصه نمی‌شوند؛ زنده و پویا هستند و با هر قدم، با هر بازدید و با هر تجربهٔ ناب، دوباره جان می‌گیرند.</p>
       <p>ما میراث‌بانان این سرزمین کهن هستیم و رسالت‌مان زنده نگه داشتن این میراث و به اشتراک گذاشتن آن با شماست.</p>
-      <a class="more" href={url('/about/')}>داستان کامل مگتا</a>
+      <a class="more" href={url('/about/')}>داستان کامل ایران مگتا</a>
     </div>
+  </section>
+
+  <section class="mission">
+    <div class="wrap">
+      <h2>مأموریت بنیاد</h2>
+      <div><p>{mission}</p><a class="btn" href={url('/goals/')}>اهداف اصلی بنیاد</a></div>
+    </div>
+  </section>
+
+  <section class="band wrap fields">
+    <h2>خدمات و حوزه‌های فعالیت</h2>
+    <FieldList />
   </section>
 
   <section class="band doors">
@@ -48,8 +61,8 @@ const articles = (await getArticles()).slice(0, 3);
 
   <section class="band wrap reads">
     <div>
-      <h2>خواندنی‌ها</h2>
-      <a class="more" href={url('/articles/')}>همهٔ خواندنی‌ها</a>
+      <h2>اطلاع‌رسانی</h2>
+      <a class="more" href={url('/articles/')}>همهٔ خبرها و نوشته‌ها</a>
     </div>
     <ul>
       {articles.map(({ id, data }) => (
@@ -67,7 +80,7 @@ const articles = (await getArticles()).slice(0, 3);
     <div class="wrap">
       <h2>شما هم میراث‌بان این سرزمین باشید</h2>
       <p>اگر راهنمای سفر، پژوهشگر، هنرمند، اقامتگاه‌دار یا دوستدار ایران هستید، با ما در تماس باشید.</p>
-      <a class="btn" href={url('/contact/')}>تماس با مگتا</a>
+      <a class="btn" href={url('/contact/')}>تماس با ایران مگتا</a>
     </div>
   </section>
 </Base>
@@ -82,6 +95,12 @@ const articles = (await getArticles()).slice(0, 3);
   .story img { justify-self: center; width: min(100%, 400px); }
   .story p { font-size: 1.1875rem; line-height: 2.1; max-width: 58ch; }
   .story h2 { margin-bottom: .6em; }
+
+  .mission { background: var(--lapis-deep); color: #fff; padding-block: clamp(56px, 7vw, 100px); }
+  .mission .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 16px clamp(32px, 6vw, 96px); }
+  .mission h2 { color: var(--gold); }
+  .mission p { font-size: clamp(1.1875rem, 1.9vw, 1.625rem); line-height: 2; font-weight: 500; margin-bottom: 28px; }
+  .fields h2 { margin-bottom: 40px; }
 
   .doors { background: var(--mist); }
   .doors ul { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 36px); }
@@ -112,7 +131,7 @@ const articles = (await getArticles()).slice(0, 3);
   .join p { font-size: 1.1875rem; margin: 12px 0 26px; max-width: 60ch; }
 
   @media (max-width: 860px) {
-    .story, .reads { grid-template-columns: 1fr; }
+    .story, .reads, .mission .wrap { grid-template-columns: 1fr; }
     .story img { width: 240px; }
     .doors ul { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   }

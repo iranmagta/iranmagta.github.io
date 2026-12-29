@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { goals } from '../site.config';
+import { url } from '../lib';
+---
+<Base title="اهداف اصلی بنیاد" description="اهداف اصلی بنیاد ملی گردشگری تمدنی ایران.">
+  <div class="pagehead"><div class="wrap"><h1>اهداف اصلی بنیاد</h1></div></div>
+  <div class="wrap band">
+    <ul>{goals.map((g) => <li>{g}</li>)}</ul>
+    <a class="btn" href={url('/mission/')}>مأموریت بنیاد</a>
+  </div>
+</Base>
+<style>
+  ul { list-style: none; margin: 0 0 40px; padding: 0; max-width: 900px; }
+  li { padding-block: 20px; border-bottom: 1px solid var(--line); font-size: 1.25rem; font-weight: 500; }
+  li:first-child { padding-top: 0; font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.6; color: var(--lapis); }
+</style>

@@ -1,0 +1,17 @@
+---
+// وقتی بخشی هنوز مطلبی ندارد: می‌گوید چه چیزی اینجا می‌آید و چطور بفرستند
+import { site } from '../site.config';
+interface Props { title: string; send: string[] }
+const { title, send } = Astro.props;
+---
+<div class="empty">
+  <h2>{title}</h2>
+  <slot />
+  <ul>{send.map((t) => <li>{t}</li>)}</ul>
+  <a class="btn" href={site.social['ایتا']}>فرستادن در ایتا</a>
+</div>
+<style>
+  .empty { background: var(--mist); border-inline-start: 6px solid var(--gold); padding: clamp(24px, 4vw, 48px); max-width: 860px; }
+  h2 { font-size: 1.625rem; margin-bottom: 8px; }
+  ul { margin: 0 0 24px; padding-inline-start: 1.3em; }
+</style>

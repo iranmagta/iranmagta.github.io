@@ -6,9 +6,9 @@ import { themes } from '../../site.config';
 import { url, getDestinations } from '../../lib';
 const items = await getDestinations();
 ---
-<Base title="مقصدها" description="مقصدهای گردشگری تمدنی ایران به ترتیب زمان، از چغازنبیل تا یزد.">
+<Base title="گنجینهٔ تمدنی" description="مقصدهای گردشگری تمدنی ایران به ترتیب زمان، از چغازنبیل تا یزد.">
   <div class="pagehead"><div class="wrap">
-    <h1>مقصدها</h1>
+    <h1>گنجینهٔ تمدنی</h1>
     <p>هر بنا در جای خودش روی جادهٔ زمان ایستاده است؛ از کهن‌ترین تا تازه‌ترین.</p>
   </div></div>
   <div class="wrap page">
@@ -20,7 +20,7 @@ const items = await getDestinations();
         {Object.entries(themes).map(([k, t]) => <label><input type="radio" name="theme" value={k} /><span>{t.label}</span></label>)}
       </fieldset>
     </form>
-    <p class="none" role="status" hidden>مقصدی با این مشخصات پیدا نشد. موضوع را روی «همه» بگذارید یا نام دیگری بنویسید.</p>
+    <p class="none" role="status" hidden>بنایی با این مشخصات پیدا نشد. موضوع را روی «همه» بگذارید یا نام دیگری بنویسید.</p>
     <ol>
       {items.map(({ id, data }) => (
         <li data-themes={data.themes.join(' ')} data-text={`${data.title} ${data.place} ${data.era} ${data.titleEn}`.toLowerCase()}>

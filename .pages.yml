@@ -4,7 +4,7 @@ media:
   output: /images
 content:
   - name: destinations
-    label: مقصدها
+    label: گنجینهٔ تمدنی
     type: collection
     path: src/content/destinations
     filename: '{fields.titleEn}.md'
@@ -25,7 +25,7 @@ content:
       - { name: draft, label: پیش‌نویس, type: boolean }
       - { name: body, label: متن, type: rich-text }
   - name: articles
-    label: خواندنی‌ها
+    label: اطلاع‌رسانی
     type: collection
     path: src/content/articles
     view: { fields: [title, date], primary: title }
@@ -38,3 +38,56 @@ content:
       - { name: photoCredit, label: نام عکاس, type: string }
       - { name: draft, label: پیش‌نویس, type: boolean }
       - { name: body, label: متن, type: rich-text }
+  - name: fields
+    label: حوزه‌های فعالیت
+    type: collection
+    path: src/content/fields
+    view: { fields: [title, order], primary: title, sort: [order] }
+    fields:
+      - { name: order, label: ترتیب, type: number, required: true }
+      - { name: title, label: عنوان, type: string, required: true }
+      - { name: summary, label: خلاصه, type: text, required: true }
+      - { name: photo, label: نام عکس از photos.json, type: string, required: true }
+      - { name: items, label: برنامه‌ها, type: text, list: true }
+      - { name: body, label: متن بیشتر, type: rich-text }
+  - name: people
+    label: شبکهٔ تمدن‌پژوهان
+    type: collection
+    path: src/content/people
+    view: { primary: name }
+    fields:
+      - { name: name, label: نام, type: string, required: true }
+      - { name: field, label: حوزهٔ پژوهش, type: string, required: true }
+      - { name: affiliation, label: محل کار یا تحصیل, type: string }
+      - { name: city, label: شهر, type: string }
+      - { name: bio, label: معرفی, type: text }
+      - { name: photo, label: عکس, type: image }
+      - { name: link, label: نشانی صفحه, type: string }
+      - { name: draft, label: پیش‌نویس, type: boolean }
+  - name: events
+    label: نشست‌ها و رویدادهای علمی
+    type: collection
+    path: src/content/events
+    view: { primary: title }
+    fields:
+      - { name: title, label: عنوان, type: string, required: true }
+      - { name: kind, label: نوع, type: string }
+      - { name: date, label: تاریخ, type: date, required: true }
+      - { name: place, label: محل, type: string, required: true }
+      - { name: summary, label: خلاصه, type: text, required: true }
+      - { name: link, label: پیوند, type: string }
+      - { name: draft, label: پیش‌نویس, type: boolean }
+  - name: library
+    label: کتابخانه
+    type: collection
+    path: src/content/library
+    view: { primary: title }
+    fields:
+      - { name: type, label: بخش, type: select, required: true, options: { values: [ { value: books, label: کتاب }, { value: papers, label: مقاله و پژوهش }, { value: theses, label: پایان‌نامه } ] } }
+      - { name: title, label: عنوان, type: string, required: true }
+      - { name: author, label: نویسنده, type: string, required: true }
+      - { name: publisher, label: ناشر، مجله یا دانشگاه, type: string }
+      - { name: year, label: سال, type: string }
+      - { name: summary, label: خلاصه, type: text }
+      - { name: link, label: پیوند, type: string }
+      - { name: draft, label: پیش‌نویس, type: boolean }

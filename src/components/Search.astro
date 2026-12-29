@@ -1,0 +1,59 @@
+---
+import { url } from '../lib';
+---
+<dialog class="search" data-index={url('/search.json')} aria-label="جست‌وجو در سایت">
+  <form method="dialog">
+    <label for="site-q">در بناها، برنامه‌ها و نوشته‌ها بگردید</label>
+    <div><input id="site-q" type="search" autocomplete="off" placeholder="مثلاً راه ابریشم" /><button type="submit" value="close">بستن</button></div>
+  </form>
+  <p role="status"></p>
+  <ul></ul>
+</dialog>
+
+<script>
+  type Row = { k: string; t: string; s: string; x: string; u: string };
+  const box = document.querySelector<HTMLDialogElement>('dialog.search')!;
+  const input = box.querySelector('input')!, list = box.querySelector('ul')!, note = box.querySelector('p')!;
+  const norm = (s: string) => s.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[ًٌٍَُِّْٔ]/g, '').replace(/[\u200c\s]+/g, ' ');
+  let rows: (Row & { nt: string; na: string })[] | null = null;
+  const run = () => {
+    const words = norm(input.value).trim().split(' ').filter(Boolean);
+    list.replaceChildren(); note.textContent = '';
+    if (!words.length || !rows) return;
+    const hits = rows.filter((r) => words.every((w) => r.na.includes(w)))
+      .sort((a, b) => Number(words.every((w) => b.nt.includes(w))) - Number(words.every((w) => a.nt.includes(w)))).slice(0, 12);
+    note.textContent = hits.length ? '' : 'چیزی پیدا نشد. واژهٔ کوتاه‌تری بنویسید؛ مثلاً نام شهر یا بنا.';
+    for (const h of hits) {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = h.u;
+      for (const [tag, text] of [['small', h.k], ['b', h.t], ['span', h.s]]) { const el = document.createElement(tag); el.textContent = text; a.append(el); }
+      li.append(a); list.append(li);
+    }
+  };
+  document.querySelectorAll('[data-search]').forEach((b) => b.addEventListener('click', async () => {
+    box.showModal(); input.focus();
+    if (!rows) try {
+      const data: Row[] = await (await fetch(box.dataset.index!)).json();
+      rows = data.map((r) => ({ ...r, nt: norm(r.t), na: norm(`${r.t} ${r.s} ${r.x}`) }));
+    } catch { note.textContent = 'جست‌وجو بارگذاری نشد. اتصال اینترنت را بررسی کنید و دوباره باز کنید.'; }
+    run();
+  }));
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); list.querySelector('a')?.click(); } });
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+</script>
+
+<style is:global>
+  dialog.search { width: min(720px, calc(100vw - 32px)); max-height: 80dvh; margin: 10dvh auto auto; border: 0; border-top: 4px solid var(--gold); padding: 26px; color: var(--ink); background: #fff; }
+  dialog.search::backdrop { background: rgb(6 47 94 / .6); }
+  dialog.search label { font-weight: 700; display: block; margin-bottom: 8px; }
+  dialog.search form div { display: flex; gap: 10px; }
+  dialog.search input { font: inherit; flex: 1; min-width: 0; padding: 8px 14px; min-height: 50px; border: 2px solid var(--lapis); border-radius: 4px; background: #fff; color: var(--ink); }
+  dialog.search button { font: inherit; font-weight: 700; padding: 0 18px; border: 0; border-radius: 4px; background: var(--mist); color: var(--lapis); cursor: pointer; }
+  dialog.search p { margin: 14px 0 0; }
+  dialog.search ul { list-style: none; margin: 0; padding: 0; }
+  dialog.search li a { display: block; padding: 12px 8px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; line-height: 1.7; }
+  dialog.search li a:hover, dialog.search li a:focus-visible { background: var(--mist); }
+  dialog.search li small { color: var(--firuze); display: block; }
+  dialog.search li b { display: block; color: var(--lapis); font-size: 1.125rem; }
+</style>

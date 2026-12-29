@@ -1,5 +1,5 @@
 ---
-// تصویر خطی بناها از src/drawings. اگر مقصدی تصویر نداشت، ستارهٔ مگتا می‌نشیند.
+// تصویر خطی بناها از src/drawings. اگر مقصدی تصویر نداشت، ستارهٔ ایران مگتا می‌نشیند.
 interface Props { name?: string }
 const files = import.meta.glob<string>('../drawings/*.svg', { query: '?raw', import: 'default', eager: true });
 const svg = files[`../drawings/${Astro.props.name}.svg`] ?? files['../drawings/_star.svg'];

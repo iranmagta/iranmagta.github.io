@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { photo } from '../../photos';
+import { url, getFields } from '../../lib';
+export async function getStaticPaths() {
+  const all = await getFields();
+  return all.map((item) => ({ params: { id: item.id }, props: { item, all } }));
+}
+const { item, all } = Astro.props;
+const { data } = item;
+const { Content } = await render(item);
+const og = await getImage({ src: photo(data.photo)!.src, width: 1200, format: 'jpg' });
+---
+<Base title={data.title} description={data.summary} image={og.src} imageReady>
+  <div class="head"><div class="wrap">
+    <div><h1>{data.title}</h1><p>{data.summary}</p></div>
+    <Photo name={data.photo} sizes="(max-width: 860px) 100vw, 44vw" eager />
+  </div></div>
+  <div class="wrap cols">
+    <div>
+      <h2>برنامه‌ها و خدمات</h2>
+      <ul class="items">{data.items.map((t) => <li>{t}</li>)}</ul>
+      <div class="prose"><Content /></div>
+      <p class="credit">عکس: {photo(data.photo)!.alt}، <a href={photo(data.photo)!.source}>{photo(data.photo)!.by}</a>، <a href={photo(data.photo)!.licenseUrl}>{photo(data.photo)!.license}</a></p>
+    </div>
+    <nav aria-label="حوزه‌های دیگر">
+      <b>حوزه‌های فعالیت</b>
+      {all.map((f) => <a href={url(`/activities/${f.id}/`)} aria-current={f.id === item.id ? 'page' : undefined}>{f.data.order.toLocaleString('fa')}. {f.data.title}</a>)}
+    </nav>
+  </div>
+</Base>
+<style>
+  .head { background: var(--firuze); color: #fff; }
+  .head .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 5vw, 72px); }
+  .head h1 { font-size: clamp(1.875rem, 3.6vw, 3.125rem); }
+  .head .wrap > div { padding-block: 40px; }
+  .head p { font-size: 1.1875rem; margin: 14px 0 0; max-width: 46ch; }
+  .head :global(img) { height: clamp(240px, 32vw, 420px); object-fit: cover; }
+  .cols { display: grid; grid-template-columns: 1fr 300px; gap: clamp(32px, 6vw, 96px); padding-block: clamp(48px, 6vw, 88px); }
+  h2 { font-size: 1.75rem; }
+  .items { list-style: none; margin: 14px 0 0; padding: 0; max-width: 72ch; }
+  .items li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.0938rem; }
+  .credit { font-size: .9375rem; color: var(--ink-soft); margin-top: 32px; }
+  nav { align-self: start; background: var(--mist); padding: 22px 20px; }
+  nav b { display: block; margin-bottom: 8px; color: var(--lapis); font-size: 1.125rem; }
+  nav a { display: block; padding: 8px 12px; color: var(--ink); text-decoration: none; line-height: 1.7; font-size: .9688rem; border-inline-start: 3px solid transparent; }
+  nav a:hover { color: var(--lapis); }
+  nav [aria-current] { font-weight: 800; color: var(--lapis); border-color: var(--gold); background: #fff; }
+  @media (max-width: 860px) {
+    .head .wrap { grid-template-columns: 1fr; gap: 0; }
+    .head .wrap > div { padding-block: 32px 28px; }
+    .head :global(.photo) { margin-inline: calc(-1 * var(--gutter)); }
+    .cols { grid-template-columns: 1fr; }
+  }
+</style>

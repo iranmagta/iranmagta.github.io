@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { libraryTypes } from '../../site.config';
+import { url } from '../../lib';
+---
+<Base title="کتابخانه و پژوهش‌های تمدنی" description="کتاب‌ها، مقالات، پژوهش‌ها و پایان‌نامه‌های تمدنی.">
+  <div class="pagehead"><div class="wrap"><h1>کتابخانه و پژوهش‌های تمدنی</h1><p>منابع مطالعه دربارهٔ تمدن، میراث و گردشگری ایران.</p></div></div>
+  <ul class="wrap">
+    {Object.entries(libraryTypes).map(([k, t]) => <li><a href={url(`/library/${k}/`)}><b>{t.label}</b><span>{t.line}</span></a></li>)}
+  </ul>
+</Base>
+<style>
+  ul { list-style: none; margin-block: 0; padding-block: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px 48px; }
+  a { display: block; border-top: 3px solid var(--gold); padding: 20px 0; text-decoration: none; color: var(--ink); }
+  b { display: block; font-size: 1.625rem; font-weight: 800; color: var(--lapis); }
+  a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 8px; }
+</style>

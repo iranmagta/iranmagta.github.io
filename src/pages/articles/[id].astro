@@ -15,7 +15,7 @@ const { Content } = await render(item);
     <div class="wrap in text"><div class="prose">
       {data.photo && <figure><img src={url(data.photo)} alt="" />{data.photoCredit && <figcaption>عکس: {data.photoCredit}</figcaption>}</figure>}
       <Content />
-      <p><a class="more" href={url('/articles/')}>همهٔ خواندنی‌ها</a></p>
+      <p><a class="more" href={url('/articles/')}>همهٔ نوشته‌ها</a></p>
     </div></div>
   </article>
 </Base>

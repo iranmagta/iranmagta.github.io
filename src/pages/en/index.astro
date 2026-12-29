@@ -3,8 +3,13 @@ import Base from '../../layouts/Base.astro';
 import Frieze from '../../components/Frieze.astro';
 import { site } from '../../site.config';
 import { url } from '../../lib';
+const areas = [
+  'Cultural, historical and natural heritage', 'Research, foresight and knowledge', 'Cultural and civilizational travel',
+  'Handicrafts, traditional arts and the creative economy', 'Education and capacity building', 'Cultural diplomacy and international cooperation',
+  'Community-based and sustainable regional development', 'Innovation, media and the tourism economy', 'Advisory and public services',
+];
 ---
-<Base title={site.fullNameEn} description="MEGTA tells the story of Iran, woven from history, art, culture and faith." lang="en">
+<Base title={site.fullNameEn} description="Iran Magta tells the story of Iran, woven from history, art, culture and faith." lang="en">
   <header slot="header"><div class="wrap">
     <a href={url('/en/')}><img src={url('/brand/mark-small.webp')} width="56" height="51" alt="" /><b>{site.nameEn}</b></a>
     <a href={url('/')} lang="fa">فارسی</a>
@@ -18,10 +23,18 @@ import { url } from '../../lib';
     <h2>The storyteller of Iran</h2>
     <div class="prose">
       <p>For thousands of years Iran has been a cradle of civilizations, a land of stories and a place of faith. From the grandeur of Persepolis to the turquoise domes of its mosques, every corner holds a tale of identity, culture and spirit.</p>
-      <p>MEGTA was born to be a bridge between this ancient heritage and today’s curious traveller. We believe that history and culture do not live only in books. They come alive again with every step, every visit and every genuine experience.</p>
+      <p>Iran Magta was born to be a bridge between this ancient heritage and today’s curious traveller. We believe that history and culture do not live only in books. They come alive again with every step, every visit and every genuine experience.</p>
       <p>We are the keepers of this old land’s heritage, and our mission is to keep it alive and to share it with you.</p>
       <p>Find us at <b>{site.handle}</b>.</p>
     </div>
+  </section>
+  <section class="miss"><div class="wrap two">
+    <h2>Our mission</h2>
+    <p>To identify, protect, promote and sustainably use Iran’s rich civilizational heritage through a coordinated, innovative and international approach: raising Iran’s standing in world tourism, strengthening national identity and advancing the country’s development.</p>
+  </div></section>
+  <section class="band wrap two">
+    <h2>What we work on</h2>
+    <ul>{areas.map((a) => <li>{a}</li>)}</ul>
   </section>
 </Base>
 <style>
@@ -33,6 +46,11 @@ import { url } from '../../lib';
   .hero p { font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.6; max-width: 56ch; margin: 24px 0 56px; }
   .two { display: grid; grid-template-columns: 4fr 8fr; gap: 24px 64px; }
   h2 { line-height: 1.2; }
+  .miss { background: var(--lapis-deep); color: #fff; padding-block: clamp(56px, 7vw, 100px); }
+  .miss h2 { color: var(--gold); }
+  .miss p { font-size: clamp(1.1875rem, 1.8vw, 1.5rem); line-height: 1.6; margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding-block: 12px; border-bottom: 1px solid var(--line); font-size: 1.125rem; }
   .prose { line-height: 1.75; }
   @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
 </style>

@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { url, getArticles, faDate } from '../../lib';
 const items = await getArticles();
 ---
-<Base title="خواندنی‌ها" description="یادداشت‌ها، راهنماها و خبرهای بنیاد مگتا دربارهٔ گردشگری تمدنی ایران.">
-  <div class="pagehead"><div class="wrap"><h1>خواندنی‌ها</h1><p>یادداشت، راهنمای سفر و خبرهای مگتا.</p></div></div>
+<Base title="اطلاع‌رسانی" description="یادداشت‌ها، راهنماها و خبرهای ایران مگتا دربارهٔ گردشگری تمدنی ایران.">
+  <div class="pagehead"><div class="wrap"><h1>اطلاع‌رسانی</h1><p>یادداشت، راهنمای سفر و خبرهای ایران مگتا.</p></div></div>
   <ul class="wrap">
     {items.map(({ id, data }) => (
       <li>

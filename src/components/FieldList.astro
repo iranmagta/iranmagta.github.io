@@ -1,0 +1,18 @@
+---
+import { url, getFields } from '../lib';
+const fields = await getFields();
+---
+<ul>
+  {fields.map(({ id, data }) => (
+    <li><a href={url(`/activities/${id}/`)}><b>{data.order.toLocaleString('fa')}. {data.title}</b><span>{data.summary}</span></a></li>
+  ))}
+</ul>
+<style>
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 4vw, 56px); }
+  li { border-top: 2px solid var(--firuze-bright); }
+  a { display: block; padding: 20px 0 34px; color: var(--ink); text-decoration: none; }
+  b { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.65; color: var(--lapis); margin-bottom: 6px; }
+  a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 7px; }
+  @media (max-width: 960px) { ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { ul { grid-template-columns: 1fr; } a { padding-bottom: 22px; } }
+</style>

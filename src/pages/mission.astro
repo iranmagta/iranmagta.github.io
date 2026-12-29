@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { mission, scope } from '../site.config';
+import { url } from '../lib';
+---
+<Base title="مأموریت بنیاد" description={mission}>
+  <div class="pagehead"><div class="wrap"><h1>مأموریت بنیاد</h1></div></div>
+  <div class="wrap band">
+    <p class="lead">{mission}</p>
+    <h2>دامنهٔ فعالیت</h2>
+    <p>{scope}</p>
+    <a class="btn" href={url('/activities/')}>خدمات و حوزه‌های فعالیت</a>
+  </div>
+</Base>
+<style>
+  .lead { font-size: clamp(1.375rem, 2.3vw, 2rem); line-height: 1.95; font-weight: 600; max-width: 46ch; color: var(--lapis); margin-bottom: 56px; }
+  h2 { font-size: 1.5rem; }
+  .lead ~ p { font-size: 1.1875rem; max-width: 60ch; margin: 8px 0 32px; }
+</style>

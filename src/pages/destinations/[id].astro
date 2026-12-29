@@ -43,8 +43,8 @@ const og = main ? await getImage({ src: photo(main)!.src, width: 1200, format: '
   </article>
   <nav class="road" aria-label="ادامهٔ جاده">
     <div class="wrap">
-      {older ? <a href={url(`/destinations/${older.id}/`)}><span>ایستگاه پیشین، {older.data.when}</span><b>{older.data.title}</b></a> : <a href={url('/destinations/')}><span>آغاز جاده</span><b>همهٔ مقصدها</b></a>}
-      {newer ? <a class="end" href={url(`/destinations/${newer.id}/`)}><span>ایستگاه بعدی، {newer.data.when}</span><b>{newer.data.title}</b></a> : <a class="end" href={url('/destinations/')}><span>پایان جاده</span><b>همهٔ مقصدها</b></a>}
+      {older ? <a href={url(`/destinations/${older.id}/`)}><span>ایستگاه پیشین، {older.data.when}</span><b>{older.data.title}</b></a> : <a href={url('/destinations/')}><span>آغاز جاده</span><b>گنجینهٔ تمدنی</b></a>}
+      {newer ? <a class="end" href={url(`/destinations/${newer.id}/`)}><span>ایستگاه بعدی، {newer.data.when}</span><b>{newer.data.title}</b></a> : <a class="end" href={url('/destinations/')}><span>پایان جاده</span><b>گنجینهٔ تمدنی</b></a>}
     </div>
   </nav>
 </Base>

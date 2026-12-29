@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Empty from '../components/Empty.astro';
+import { getEvents, faDate } from '../lib';
+const events = await getEvents();
+---
+<Base title="نشست‌ها و رویدادهای علمی" description="نشست‌ها، همایش‌ها و کارگاه‌های علمی گردشگری تمدنی ایران.">
+  <div class="pagehead"><div class="wrap"><h1>نشست‌ها و رویدادهای علمی</h1><p>نشست، همایش و کارگاه دربارهٔ تمدن، میراث و گردشگری ایران.</p></div></div>
+  <div class="wrap band">
+    {events.length > 0 ? <ul class="events">{events.map(({ data: e }) => (
+      <li><div><b>{faDate(e.date)}</b><small>{e.kind}، {e.place}</small></div><div><h2>{e.title}</h2><p>{e.summary}</p>{e.link && <a class="more" href={e.link}>جزئیات {e.kind}</a>}</div></li>
+    ))}</ul> : (
+      <Empty title="هنوز رویدادی اعلام نشده است" send={['موضوع و هدف نشست', 'زمان و شهر پیشنهادی', 'نام سخنرانان یا نهاد برگزارکننده']}>
+        <p>تاریخ و جای نشست‌ها همین‌جا اعلام می‌شود. اگر پیشنهاد نشست یا همکاری دارید، این‌ها را بفرستید:</p>
+      </Empty>
+    )}
+  </div>
+</Base>
+<style>
+  .events { list-style: none; margin: 0; padding: 0; }
+  .events li { display: grid; grid-template-columns: 240px 1fr; gap: 12px 40px; padding-block: 30px; border-bottom: 1px solid var(--line); }
+  .events li:first-child { padding-top: 0; }
+  b { display: block; color: var(--lapis); font-size: 1.125rem; }
+  small { color: var(--ink-soft); font-size: .9375rem; }
+  h2 { font-size: 1.5rem; }
+  p { margin: 6px 0 12px; max-width: 64ch; }
+  @media (max-width: 700px) { .events li { grid-template-columns: 1fr; } }
+</style>

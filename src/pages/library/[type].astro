@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Empty from '../../components/Empty.astro';
+import { libraryTypes } from '../../site.config';
+import { url, getLibrary } from '../../lib';
+export const getStaticPaths = () => Object.keys(libraryTypes).map((type) => ({ params: { type } }));
+const type = Astro.params.type as keyof typeof libraryTypes;
+const t = libraryTypes[type];
+const items = await getLibrary(type);
+---
+<Base title={t.label} description={t.line}>
+  <div class="pagehead"><div class="wrap"><h1>{t.label}</h1><p>{t.line}</p></div></div>
+  <div class="wrap band">
+    <nav aria-label="بخش‌های کتابخانه">{Object.entries(libraryTypes).map(([k, x]) => <a href={url(`/library/${k}/`)} aria-current={k === type ? 'page' : undefined}>{x.label}</a>)}</nav>
+    {items.length > 0 ? <ul class="items">{items.map(({ data: b }) => (
+      <li><h2>{b.link ? <a href={b.link}>{b.title}</a> : b.title}</h2><small>{[b.author, b.publisher, b.year].filter(Boolean).join('، ')}</small>{b.summary && <p>{b.summary}</p>}</li>
+    ))}</ul> : (
+      <Empty title={`هنوز ${t.none} ثبت نشده است`} send={['عنوان، نام نویسنده و سال', 'ناشر، مجله یا دانشگاه', 'نشانی اثر، اگر آزادانه در دسترس است']}>
+        <p>این بخش با معرفی پژوهشگران کامل می‌شود. برای معرفی اثر، این‌ها را بفرستید:</p>
+      </Empty>
+    )}
+  </div>
+</Base>
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 44px; }
+  nav a { padding: 8px 18px; border: 2px solid var(--line); border-radius: 4px; text-decoration: none; color: var(--ink); }
+  nav a:hover { border-color: var(--lapis); }
+  nav [aria-current] { background: var(--lapis); border-color: var(--lapis); color: #fff; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .items li { padding-block: 26px; border-bottom: 1px solid var(--line); }
+  .items li:first-child { padding-top: 0; }
+  h2 { font-size: 1.375rem; }
+  small { color: var(--ink-soft); font-size: .9375rem; }
+  p { margin: 6px 0 0; max-width: 68ch; }
+</style>
